@@ -1,0 +1,88 @@
+openapi: 3.0.0
+info:
+  title: Employee API
+  version: 1.0.0
+  description: API for managing employee
+
+paths:
+  /employee:
+    get:
+      summary: Get all employees
+      responses:
+        '200':
+          description: List of employees
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+
+    post:
+      summary: Add employee
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Employee'
+      responses:
+        '201':
+          description: Employee created
+
+  /employee/{id}:
+    get:
+      summary: Get employee by ID
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Get employee details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+
+
+    patch:
+      summary: Update employee detail by ID
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Update employee details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+
+    delete:
+      summary: Delete employee details by ID
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Employee deleted
+
+
+components:
+  schemas:
+    Employee:
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        designation:
+          type: string
